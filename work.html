@@ -1045,7 +1045,7 @@
     'under-the-skin-of-the-garden': { title: 'Under the Skin of a Garden', year: '2025', count: 5, video: false },
     'choir':                    { title: 'Choir',                     year: '2025', count: 6,  video: false },
     'chamber-of-memory':        { title: 'Chamber of Memory',         year: '2025', count: 1,  video: false, lightHero: true },
-    'shape-of-a-human':         { title: 'Shape of a Human',          year: '2022', count: 19, video: true, sound: true, clips: 5,  credits: 'Video: Merry Manyface · Photo: Liza New Fire, Daria Vengerskaya',
+    'shape-of-a-human':         { title: 'Shape of a Human',          year: '2025', count: 19, video: true, sound: true, clips: 5,  credits: 'Video: Merry Manyface · Photo: Liza New Fire, Daria Vengerskaya',
       // photo number → caption (*title*, year, size); 13–19 are installation views
       captions: {
         2: '*Mask*, 2022, 30 × 35 cm', 3: '*Mask*, 2022, 53 × 42 cm', 4: '*Mask 2*, 2022, 35 × 42 cm',
@@ -1139,7 +1139,6 @@
     },
     'shape-of-a-human': {
       medium: 'Gypsum gold-plated frames, textile mesh, threads',
-      places: ['*Shape of a Human*, Birzhevaya 12, St.\u00a0Petersburg, Russia, 2022'],
       text: [
         'In this project, I imagine a future in which human existence evolves through transformation. I explore progress and achievement across different fields as expressed through changes in the body.',
         'I envision a human form capable of adapting through cognition — reshaping itself in response to need. In this way, the body becomes a universal, self-designed structure, enabling continuous growth, new achievements, and ongoing transformation.'
@@ -1176,7 +1175,7 @@
     const add = (t, cls) => { const sp = document.createElement('span'); fillEm(sp, t); if (cls) sp.className = cls; med.appendChild(sp); };
     document.getElementById('heroMedium').textContent = info.medium;
     if (info.places && info.places.length && !work.parts) {
-      add(info.placesLabel || 'Exhibited', 'wm-label');
+      if (info.placesLabel) add(info.placesLabel, 'wm-label');
       info.places.forEach(t => add(t));
     }
     const box = document.getElementById('workText');
@@ -1459,10 +1458,9 @@
       part.meta.forEach(t => { const sp = document.createElement('span'); fillEm(sp, t); m.appendChild(sp); });
       sec.appendChild(m);
     }
-    if (part.exhibited) {             // same "Exhibited" block as on single works
+    if (part.exhibited) {
       const ex = document.createElement('p');
       ex.className = 'work-medium work-part-exhibited';
-      const lab = document.createElement('span'); lab.className = 'wm-label'; lab.textContent = 'Exhibited'; ex.appendChild(lab);
       const v = document.createElement('span'); fillEm(v, part.exhibited); ex.appendChild(v);
       sec.appendChild(ex);
     }
